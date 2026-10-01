@@ -3,7 +3,7 @@ using Kjac.SearchProvider.Algolia.Services;
 using Kjac.SearchProvider.Algolia.Services.Indexing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Umbraco.Cms.Search.Core.Services;
+using Umbraco.Cms.Core.Search;
 
 namespace Kjac.SearchProvider.Algolia.DependencyInjection;
 

@@ -1,7 +1,7 @@
 ﻿using Kjac.SearchProvider.Algolia.Services;
 using Umbraco.Cms.Core.Models;
-using Umbraco.Cms.Search.Core.Configuration;
-using Umbraco.Cms.Search.Core.Services.ContentIndexing;
+using Umbraco.Cms.Core.Search.Configuration;
+using Umbraco.Cms.Core.Search.Indexing;
 
 namespace Kjac.SearchProvider.Algolia.Extensions;
 

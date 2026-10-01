@@ -1,11 +1,10 @@
 ﻿using Algolia.Search.Clients;
-using Algolia.Search.Exceptions;
 using Algolia.Search.Models.Search;
 using Kjac.SearchProvider.Algolia.Constants;
 using Kjac.SearchProvider.Algolia.Extensions;
 using Microsoft.Extensions.Logging;
 using Umbraco.Cms.Core.Sync;
-using CoreConstants = Umbraco.Cms.Search.Core.Constants;
+using CoreConstants = Umbraco.Cms.Core.Constants;
 
 namespace Kjac.SearchProvider.Algolia.Services;
 
@@ -62,7 +61,7 @@ internal sealed class AlgoliaIndexManager : AlgoliaIndexManagingServiceBase, IAl
                     $"filterOnly({IndexConstants.FieldNames.AccessKeys})",
                     $"filterOnly({IndexConstants.FieldNames.Culture})",
                     $"filterOnly({IndexConstants.FieldNames.PathKeys})",
-                    $"filterOnly({FieldName(CoreConstants.FieldNames.ContentTypeId, IndexConstants.FieldTypePostfix.Keywords)})"
+                    $"filterOnly({FieldName(CoreConstants.IndexFieldNames.ContentTypeId, IndexConstants.FieldTypePostfix.Keywords)})"
                 ]
             }
         );

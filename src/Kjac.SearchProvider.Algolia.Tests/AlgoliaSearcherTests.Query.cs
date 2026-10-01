@@ -1,4 +1,4 @@
-﻿using Umbraco.Cms.Search.Core.Models.Searching;
+﻿using Umbraco.Cms.Core.Search.Querying;
 
 namespace Kjac.SearchProvider.Algolia.Tests;
 

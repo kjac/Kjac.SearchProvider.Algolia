@@ -1,9 +1,9 @@
 ﻿using Kjac.SearchProvider.Algolia.Extensions;
 using Kjac.SearchProvider.Algolia.Services;
+using Umbraco.Cms.Core.Extensions;
 using Umbraco.Cms.Core.Models;
-using Umbraco.Cms.Search.Core.Extensions;
-using Umbraco.Cms.Search.Core.Models.Indexing;
-using Umbraco.Cms.Search.Core.Models.Searching;
+using Umbraco.Cms.Core.Search.Indexing;
+using Umbraco.Cms.Core.Search.Querying;
 
 namespace Kjac.SearchProvider.Algolia.Tests;
 
@@ -44,7 +44,7 @@ public class AlgoliaSearcherAccessContextTests : AlgoliaTestBase
                 [new Variation(Culture: null, Segment: null)],
                 [
                     new IndexField(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         new IndexValue { Keywords = [id.AsKeyword()], },
                         Culture: null,
                         Segment: null

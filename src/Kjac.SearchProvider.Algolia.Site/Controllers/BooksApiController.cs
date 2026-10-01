@@ -5,13 +5,12 @@ using Umbraco.Cms.Core.DeliveryApi;
 using Umbraco.Cms.Core.Models.DeliveryApi;
 using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.PublishedCache;
-using Umbraco.Cms.Search.Core.Extensions;
-using Umbraco.Cms.Search.Core.Models.Searching;
-using Umbraco.Cms.Search.Core.Models.Searching.Faceting;
-using Umbraco.Cms.Search.Core.Models.Searching.Filtering;
-using Umbraco.Cms.Search.Core.Models.Searching.Sorting;
-using Umbraco.Cms.Search.Core.Services;
-using SearchConstants = Umbraco.Cms.Search.Core.Constants;
+using Umbraco.Cms.Core.Search;
+using Umbraco.Cms.Core.Search.Querying;
+using Umbraco.Cms.Core.Search.Querying.Faceting;
+using Umbraco.Cms.Core.Search.Querying.Filtering;
+using Umbraco.Cms.Core.Search.Querying.Sorting;
+using SearchConstants = Umbraco.Cms.Core.Constants;
 
 namespace Kjac.SearchProvider.Algolia.Site.Controllers;
 
@@ -101,7 +100,7 @@ public class BooksApiController : ControllerBase
     {
         // only include the "book" document type in the results (the document type ID is hardcoded here for simplicity)
         yield return new KeywordFilter(
-            SearchConstants.FieldNames.ContentTypeId,
+            SearchConstants.IndexFieldNames.ContentTypeId,
             ["3acd95a1-b9bd-4392-be67-0281dbbe125f"],
             false
         );
@@ -148,7 +147,7 @@ public class BooksApiController : ControllerBase
         Direction direction = request.SortDirection == "asc" ? Direction.Ascending : Direction.Descending;
         Sorter sorter = request.SortBy switch
         {
-            "title" => new TextSorter(SearchConstants.FieldNames.Name, direction),
+            "title" => new TextSorter(SearchConstants.IndexFieldNames.Name, direction),
             "publishYear" => new IntegerSorter("publishYear", direction),
             _ => new ScoreSorter(direction)
         };

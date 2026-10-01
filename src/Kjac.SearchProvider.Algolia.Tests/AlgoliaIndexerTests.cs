@@ -1,13 +1,13 @@
 ﻿using Algolia.Search.Clients;
 using Kjac.SearchProvider.Algolia.Constants;
 using Kjac.SearchProvider.Algolia.Services;
+using Umbraco.Cms.Core.Extensions;
 using Umbraco.Cms.Core.Models;
-using Umbraco.Cms.Search.Core.Extensions;
-using Umbraco.Cms.Search.Core.Models.Indexing;
-using Umbraco.Cms.Search.Core.Models.Searching;
-using Umbraco.Cms.Search.Core.Models.Searching.Faceting;
-using Umbraco.Cms.Search.Core.Models.Searching.Filtering;
-using Umbraco.Cms.Search.Core.Models.Searching.Sorting;
+using Umbraco.Cms.Core.Search.Indexing;
+using Umbraco.Cms.Core.Search.Querying;
+using Umbraco.Cms.Core.Search.Querying.Faceting;
+using Umbraco.Cms.Core.Search.Querying.Filtering;
+using Umbraco.Cms.Core.Search.Querying.Sorting;
 
 namespace Kjac.SearchProvider.Algolia.Tests;
 
@@ -24,7 +24,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
         SearchResult result = await SearchAsync(
             filters: [
                 new KeywordFilter(
-                    Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                     [ids.First().Value.AsKeyword()],
                     false
                 )
@@ -47,7 +47,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
         result = await SearchAsync(
             filters: [
                 new KeywordFilter(
-                    Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                     [ids.First().Value.AsKeyword()],
                     false
                 )
@@ -70,7 +70,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
             SearchResult result = await SearchAsync(
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         [ids[$"{i}:root"].AsKeyword()],
                         false
                     )
@@ -95,7 +95,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
             SearchResult result = await SearchAsync(
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         [ids[$"{i}:root"].AsKeyword()],
                         false
                     )
@@ -153,7 +153,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
             [new Variation(Culture: "en-US", Segment: null)],
             [
                 new IndexField(
-                    Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                     new IndexValue { Keywords = [id.AsKeyword()] },
                     Culture: null,
                     Segment: null
@@ -168,7 +168,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
             culture: "en-US",
             filters: [
                 new KeywordFilter(
-                    Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                     [id.AsKeyword()],
                     false
                 )
@@ -187,7 +187,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
             ],
             [
                 new IndexField(
-                    Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                     new IndexValue { Keywords = [id.AsKeyword()] },
                     Culture: null,
                     Segment: null
@@ -204,7 +204,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
                 culture: culture,
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         [id.AsKeyword()],
                         false
                     )
@@ -231,7 +231,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
             ],
             [
                 new IndexField(
-                    Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                     new IndexValue { Keywords = [id.AsKeyword()] },
                     Culture: null,
                     Segment: null
@@ -248,7 +248,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
                 culture: culture,
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         [id.AsKeyword()],
                         false
                     )
@@ -265,7 +265,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
             [new Variation(Culture: "en-US", Segment: null)],
             [
                 new IndexField(
-                    Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                     new IndexValue { Keywords = [id.AsKeyword()] },
                     Culture: null,
                     Segment: null
@@ -282,7 +282,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
                 culture: culture,
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         [id.AsKeyword()],
                         false
                     )
@@ -314,7 +314,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
                 [new Variation(Culture: null, Segment: null)],
                 [
                     new IndexField(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         new IndexValue { Keywords = [rootId.AsKeyword()] },
                         Culture: null,
                         Segment: null
@@ -330,7 +330,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
                 [new Variation(Culture: null, Segment: null)],
                 [
                     new IndexField(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         new IndexValue { Keywords = [rootId.AsKeyword(), childId.AsKeyword()] },
                         Culture: null,
                         Segment: null
@@ -346,7 +346,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
                 [new Variation(Culture: null, Segment: null)],
                 [
                     new IndexField(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         new IndexValue { Keywords = [rootId.AsKeyword(), childId.AsKeyword(), grandchildId.AsKeyword()] },
                         Culture: null,
                         Segment: null
@@ -363,7 +363,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
             SearchResult result = await SearchAsync(
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         [ids[$"{i}:root"].AsKeyword()],
                         false
                     )
@@ -376,7 +376,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
         return ids;
     }
 
-    private async Task EnsureTestIndex() => await EnsureIndex([$"{IndexConstants.FieldNames.Fields}.{Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds}{IndexConstants.FieldTypePostfix.Keywords}"]);
+    private async Task EnsureTestIndex() => await EnsureIndex([$"{IndexConstants.FieldNames.Fields}.{Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds}{IndexConstants.FieldTypePostfix.Keywords}"]);
 
     private IAlgoliaIndexManager IndexManager => GetRequiredService<IAlgoliaIndexManager>();
 

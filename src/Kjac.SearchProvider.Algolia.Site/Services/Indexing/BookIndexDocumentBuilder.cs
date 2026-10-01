@@ -1,10 +1,10 @@
 ﻿using Kjac.SearchProvider.Algolia.Models;
 using Kjac.SearchProvider.Algolia.Services.Indexing;
 using Kjac.SearchProvider.Algolia.Site.Models;
+using Umbraco.Cms.Core.Extensions;
 using Umbraco.Cms.Core.Models;
-using Umbraco.Cms.Search.Core.Extensions;
-using Umbraco.Cms.Search.Core.Models.Indexing;
-using CoreConstants = Umbraco.Cms.Search.Core.Constants;
+using Umbraco.Cms.Core.Search.Indexing;
+using CoreConstants = Umbraco.Cms.Core.Constants;
 
 namespace Kjac.SearchProvider.Algolia.Site.Services.Indexing;
 
@@ -22,7 +22,7 @@ public class BookIndexDocumentBuilder : IIndexDocumentBuilder
         IndexField[] fieldsAsArray = fields as IndexField[] ?? fields.ToArray();
 
         // only index content of type "book"
-        var contentTypeId = GetIndexValue(fieldsAsArray, CoreConstants.FieldNames.ContentTypeId)?
+        var contentTypeId = GetIndexValue(fieldsAsArray, CoreConstants.IndexFieldNames.ContentTypeId)?
             .Keywords?.FirstOrDefault();
 
         return contentTypeId is BookContentTypeId
@@ -31,7 +31,7 @@ public class BookIndexDocumentBuilder : IIndexDocumentBuilder
                 new BookIndexDocument
                 {
                     Id = id.AsKeyword(),
-                    Title = GetIndexValue(fieldsAsArray, CoreConstants.FieldNames.Name)?.TextsR1?.FirstOrDefault(),
+                    Title = GetIndexValue(fieldsAsArray, CoreConstants.IndexFieldNames.Name)?.TextsR1?.FirstOrDefault(),
                     Summary = GetIndexValue(fieldsAsArray, "summary")?.Texts?.FirstOrDefault(),
                     Author = GetIndexValue(fieldsAsArray, "author")?.Texts?.FirstOrDefault(),
                     AuthorNationality = GetIndexValue(fieldsAsArray, "authorNationality")?.Keywords?.ToArray(),

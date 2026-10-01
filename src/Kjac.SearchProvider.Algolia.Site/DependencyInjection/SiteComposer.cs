@@ -2,8 +2,8 @@
 using Kjac.SearchProvider.Algolia.DependencyInjection;
 using Kjac.SearchProvider.Algolia.Site.Indexing;
 using Umbraco.Cms.Core.Composing;
+using Umbraco.Cms.Core.Search.Indexing;
 using Umbraco.Cms.Search.Core.DependencyInjection;
-using Umbraco.Cms.Search.Core.Services.ContentIndexing;
 
 namespace Kjac.SearchProvider.Algolia.Site.DependencyInjection;
 

@@ -1,5 +1,5 @@
 ﻿using Umbraco.Cms.Core.Models.DeliveryApi;
-using Umbraco.Cms.Search.Core.Models.Searching.Faceting;
+using Umbraco.Cms.Core.Search.Querying.Faceting;
 
 namespace Kjac.SearchProvider.Algolia.Site.Models;
 

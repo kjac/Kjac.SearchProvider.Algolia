@@ -8,9 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Umbraco.Cms" Version="18.0.1" />
-    <PackageReference Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="18.0.1" />
-    <PackageReference Include="Umbraco.Cms.Search.Core" Version="18.0.0" />
+    <PackageReference Include="Umbraco.Cms" Version="19.0.0--beta1.preview.87.ge16b920" />
+    <PackageReference Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="19.0.0--beta1.preview.87.ge16b920" />
   </ItemGroup>
 
   <ItemGroup>

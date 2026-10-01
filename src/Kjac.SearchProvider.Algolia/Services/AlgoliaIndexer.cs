@@ -6,13 +6,13 @@ using Kjac.SearchProvider.Algolia.Models;
 using Kjac.SearchProvider.Algolia.Services.Indexing;
 using Microsoft.Extensions.Logging;
 using Umbraco.Cms.Core.Cache;
+using Umbraco.Cms.Core.Extensions;
 using Umbraco.Cms.Core.Models;
+using Umbraco.Cms.Core.Search.Indexing;
 using Umbraco.Cms.Core.Sync;
-using Umbraco.Cms.Search.Core.Extensions;
-using Umbraco.Cms.Search.Core.Models.Indexing;
 using Umbraco.Extensions;
 using Action = Algolia.Search.Models.Search.Action;
-using CoreConstants = Umbraco.Cms.Search.Core.Constants;
+using CoreConstants = Umbraco.Cms.Core.Constants;
 
 namespace Kjac.SearchProvider.Algolia.Services;
 
@@ -56,7 +56,7 @@ internal sealed class AlgoliaIndexer : AlgoliaIndexManagingServiceBase, IAlgolia
         IEnumerable<IndexField> fieldsAsArray = fields as IndexField[] ?? fields.ToArray();
 
         var pathIds = fieldsAsArray
-                          .FirstOrDefault(field => field.FieldName == CoreConstants.FieldNames.PathIds)?
+                          .FirstOrDefault(field => field.FieldName == CoreConstants.IndexFieldNames.PathIds)?
                           .Value
                           .Keywords?
                           .ToArray()
