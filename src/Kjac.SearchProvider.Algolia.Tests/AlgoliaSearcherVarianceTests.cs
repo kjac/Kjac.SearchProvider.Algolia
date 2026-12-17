@@ -49,7 +49,7 @@ public partial class AlgoliaSearcherVarianceTests : AlgoliaTestBase
                 ],
                 [
                     new IndexField(
-                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                         new IndexValue { Keywords = [id.AsKeyword()], },
                         Culture: null,
                         Segment: null
@@ -145,7 +145,8 @@ public partial class AlgoliaSearcherVarianceTests : AlgoliaTestBase
                         Segment: "seg1"
                     ),
                 ],
-                null
+                null,
+                TestContext.CurrentContext.CancellationToken
             );
 
             id = _invariantDocumentIds[i];
@@ -159,7 +160,7 @@ public partial class AlgoliaSearcherVarianceTests : AlgoliaTestBase
                 ],
                 [
                     new IndexField(
-                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                         new IndexValue { Keywords = [id.AsKeyword()], },
                         Culture: null,
                         Segment: null
@@ -174,7 +175,8 @@ public partial class AlgoliaSearcherVarianceTests : AlgoliaTestBase
                         Segment: null
                     ),
                 ],
-                null
+                null,
+                TestContext.CurrentContext.CancellationToken
             );
         }
 

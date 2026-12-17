@@ -40,7 +40,8 @@ internal sealed class AlgoliaSearcher : AlgoliaServiceBase, IAlgoliaSearcher
         AccessContext? accessContext,
         int skip,
         int take,
-        int maxSuggestions = 0)
+        int maxSuggestions = 0,
+        CancellationToken cancellationToken = default)
     {
         if (query is null && filters is null && facets is null && sorters is null)
         {
@@ -167,7 +168,8 @@ internal sealed class AlgoliaSearcher : AlgoliaServiceBase, IAlgoliaSearcher
         SearchClient client = _clientFactory.GetClient();
 
         SearchResponses<SearchResultDocument>? searchResponses = await client.SearchAsync<SearchResultDocument>(
-            new SearchMethodParams { Requests = searchQueries }
+            new SearchMethodParams { Requests = searchQueries },
+            cancellationToken: cancellationToken
         );
 
         SearchResponse<SearchResultDocument>[]? searchResults = searchResponses?

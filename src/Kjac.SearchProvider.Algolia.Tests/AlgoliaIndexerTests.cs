@@ -11,7 +11,7 @@ using Umbraco.Cms.Core.Search.Querying.Sorting;
 
 namespace Kjac.SearchProvider.Algolia.Tests;
 
-[Ignore("These tests might be expensive to run. Also might be volatile due to timing issues. Use with caution.")]
+//[Ignore("These tests might be expensive to run. Also might be volatile due to timing issues. Use with caution.")]
 public class AlgoliaIndexerTests : AlgoliaTestBase
 {
     protected override string IndexAlias => nameof(AlgoliaIndexerTests);
@@ -24,7 +24,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
         SearchResult result = await SearchAsync(
             filters: [
                 new KeywordFilter(
-                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                     [ids.First().Value.AsKeyword()],
                     false
                 )
@@ -37,7 +37,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
         var exists = await client.IndexExistsAsync(IndexAlias, CancellationToken.None);
         Assert.That(exists, Is.True);
 
-        await Indexer.ResetAsync(IndexAlias);
+        await Indexer.ResetAsync(IndexAlias, TestContext.CurrentContext.CancellationToken);
 
         WaitForIndexOperationsToComplete();
 
@@ -47,7 +47,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
         result = await SearchAsync(
             filters: [
                 new KeywordFilter(
-                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                     [ids.First().Value.AsKeyword()],
                     false
                 )
@@ -61,7 +61,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
     {
         Dictionary<string, Guid> ids = await CreateIndexStructure();
 
-        await Indexer.DeleteAsync(IndexAlias, [ids["0:root"], ids["2:root"]]);
+        await Indexer.DeleteAsync(IndexAlias, [ids["0:root"], ids["2:root"]], TestContext.CurrentContext.CancellationToken);
 
         WaitForIndexOperationsToComplete();
 
@@ -70,7 +70,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
             SearchResult result = await SearchAsync(
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                         [ids[$"{i}:root"].AsKeyword()],
                         false
                     )
@@ -86,7 +86,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
     {
         Dictionary<string, Guid> ids = await CreateIndexStructure();
 
-        await Indexer.DeleteAsync(IndexAlias, [ids["1:child"], ids["2:grandchild"]]);
+        await Indexer.DeleteAsync(IndexAlias, [ids["1:child"], ids["2:grandchild"]], TestContext.CurrentContext.CancellationToken);
 
         WaitForIndexOperationsToComplete();
 
@@ -95,7 +95,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
             SearchResult result = await SearchAsync(
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                         [ids[$"{i}:root"].AsKeyword()],
                         false
                     )
@@ -121,18 +121,18 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
     {
         Dictionary<string, Guid> ids = await CreateIndexStructure();
 
-        IndexMetadata metadata = await Indexer.GetMetadataAsync(IndexAlias);
+        IndexMetadata metadata = await Indexer.GetMetadataAsync(IndexAlias, TestContext.CurrentContext.CancellationToken);
         Assert.Multiple(() =>
         {
             Assert.That(metadata.DocumentCount, Is.EqualTo(ids.Count));
             Assert.That(metadata.HealthStatus, Is.EqualTo(HealthStatus.Healthy));
         });
 
-        await Indexer.ResetAsync(IndexAlias);
+        await Indexer.ResetAsync(IndexAlias, TestContext.CurrentContext.CancellationToken);
 
         WaitForIndexOperationsToComplete();
 
-        metadata = await Indexer.GetMetadataAsync(IndexAlias);
+        metadata = await Indexer.GetMetadataAsync(IndexAlias, TestContext.CurrentContext.CancellationToken);
         Assert.Multiple(() =>
         {
             Assert.That(metadata.DocumentCount, Is.Zero);
@@ -153,13 +153,14 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
             [new Variation(Culture: "en-US", Segment: null)],
             [
                 new IndexField(
-                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                     new IndexValue { Keywords = [id.AsKeyword()] },
                     Culture: null,
                     Segment: null
                 )
             ],
-            null
+            null,
+            TestContext.CurrentContext.CancellationToken
         );
 
         WaitForIndexOperationsToComplete();
@@ -168,7 +169,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
             culture: "en-US",
             filters: [
                 new KeywordFilter(
-                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                     [id.AsKeyword()],
                     false
                 )
@@ -187,13 +188,14 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
             ],
             [
                 new IndexField(
-                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                     new IndexValue { Keywords = [id.AsKeyword()] },
                     Culture: null,
                     Segment: null
                 )
             ],
-            null
+            null,
+            TestContext.CurrentContext.CancellationToken
         );
 
         WaitForIndexOperationsToComplete();
@@ -204,7 +206,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
                 culture: culture,
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                         [id.AsKeyword()],
                         false
                     )
@@ -231,13 +233,14 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
             ],
             [
                 new IndexField(
-                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                     new IndexValue { Keywords = [id.AsKeyword()] },
                     Culture: null,
                     Segment: null
                 )
             ],
-            null
+            null,
+            TestContext.CurrentContext.CancellationToken
         );
 
         WaitForIndexOperationsToComplete();
@@ -248,7 +251,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
                 culture: culture,
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                         [id.AsKeyword()],
                         false
                     )
@@ -265,13 +268,14 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
             [new Variation(Culture: "en-US", Segment: null)],
             [
                 new IndexField(
-                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                     new IndexValue { Keywords = [id.AsKeyword()] },
                     Culture: null,
                     Segment: null
                 )
             ],
-            null
+            null,
+            TestContext.CurrentContext.CancellationToken
         );
 
         WaitForIndexOperationsToComplete();
@@ -282,7 +286,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
                 culture: culture,
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                         [id.AsKeyword()],
                         false
                     )
@@ -314,13 +318,14 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
                 [new Variation(Culture: null, Segment: null)],
                 [
                     new IndexField(
-                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                         new IndexValue { Keywords = [rootId.AsKeyword()] },
                         Culture: null,
                         Segment: null
                     )
                 ],
-                null
+                null,
+                TestContext.CurrentContext.CancellationToken
             );
 
             await Indexer.AddOrUpdateAsync(
@@ -330,13 +335,14 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
                 [new Variation(Culture: null, Segment: null)],
                 [
                     new IndexField(
-                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                         new IndexValue { Keywords = [rootId.AsKeyword(), childId.AsKeyword()] },
                         Culture: null,
                         Segment: null
                     )
                 ],
-                null
+                null,
+                TestContext.CurrentContext.CancellationToken
             );
 
             await Indexer.AddOrUpdateAsync(
@@ -346,13 +352,14 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
                 [new Variation(Culture: null, Segment: null)],
                 [
                     new IndexField(
-                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                         new IndexValue { Keywords = [rootId.AsKeyword(), childId.AsKeyword(), grandchildId.AsKeyword()] },
                         Culture: null,
                         Segment: null
                     )
                 ],
-                null
+                null,
+                TestContext.CurrentContext.CancellationToken
             );
         }
 
@@ -363,7 +370,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
             SearchResult result = await SearchAsync(
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                         [ids[$"{i}:root"].AsKeyword()],
                         false
                     )
@@ -376,7 +383,7 @@ public class AlgoliaIndexerTests : AlgoliaTestBase
         return ids;
     }
 
-    private async Task EnsureTestIndex() => await EnsureIndex([$"{IndexConstants.FieldNames.Fields}.{Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds}{IndexConstants.FieldTypePostfix.Keywords}"]);
+    private async Task EnsureTestIndex() => await EnsureIndex([$"{IndexConstants.FieldNames.Fields}.{Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds}{IndexConstants.FieldTypePostfix.Keywords}"]);
 
     private IAlgoliaIndexManager IndexManager => GetRequiredService<IAlgoliaIndexManager>();
 

@@ -23,7 +23,7 @@ internal sealed class AlgoliaIndexManager : AlgoliaIndexManagingServiceBase, IAl
         _logger = logger;
     }
 
-    public async Task EnsureAsync(string indexAlias)
+    public async Task EnsureAsync(string indexAlias, CancellationToken cancellationToken)
     {
         if (ShouldNotManipulateIndexes())
         {
@@ -33,7 +33,7 @@ internal sealed class AlgoliaIndexManager : AlgoliaIndexManagingServiceBase, IAl
         indexAlias = indexAlias.ValidIndexAlias();
 
         SearchClient client = _clientFactory.GetClient();
-        var indexExists = await client.IndexExistsAsync(indexAlias);
+        var indexExists = await client.IndexExistsAsync(indexAlias, cancellationToken);
         if (indexExists)
         {
             return;
@@ -61,14 +61,15 @@ internal sealed class AlgoliaIndexManager : AlgoliaIndexManagingServiceBase, IAl
                     $"filterOnly({IndexConstants.FieldNames.AccessKeys})",
                     $"filterOnly({IndexConstants.FieldNames.Culture})",
                     $"filterOnly({IndexConstants.FieldNames.PathKeys})",
-                    $"filterOnly({FieldName(CoreConstants.IndexFieldNames.ContentTypeId, IndexConstants.FieldTypePostfix.Keywords)})"
+                    $"filterOnly({FieldName(CoreConstants.Search.FieldNames.ContentTypeId, IndexConstants.FieldTypePostfix.Keywords)})"
                 ]
-            }
+            },
+            cancellationToken: cancellationToken
         );
 
         if (response is not null)
         {
-            await client.WaitForTaskAsync(indexAlias, response.TaskID);
+            await client.WaitForTaskAsync(indexAlias, response.TaskID, ct: cancellationToken);
             _logger.LogInformation("Index {indexAlias} has been created.", indexAlias);
         }
         else

@@ -22,7 +22,7 @@ public class BookIndexDocumentBuilder : IIndexDocumentBuilder
         IndexField[] fieldsAsArray = fields as IndexField[] ?? fields.ToArray();
 
         // only index content of type "book"
-        var contentTypeId = GetIndexValue(fieldsAsArray, CoreConstants.IndexFieldNames.ContentTypeId)?
+        var contentTypeId = GetIndexValue(fieldsAsArray, CoreConstants.Search.FieldNames.ContentTypeId)?
             .Keywords?.FirstOrDefault();
 
         return contentTypeId is BookContentTypeId
@@ -31,7 +31,7 @@ public class BookIndexDocumentBuilder : IIndexDocumentBuilder
                 new BookIndexDocument
                 {
                     Id = id.AsKeyword(),
-                    Title = GetIndexValue(fieldsAsArray, CoreConstants.IndexFieldNames.Name)?.TextsR1?.FirstOrDefault(),
+                    Title = GetIndexValue(fieldsAsArray, CoreConstants.Search.FieldNames.Name)?.TextsR1?.FirstOrDefault(),
                     Summary = GetIndexValue(fieldsAsArray, "summary")?.Texts?.FirstOrDefault(),
                     Author = GetIndexValue(fieldsAsArray, "author")?.Texts?.FirstOrDefault(),
                     AuthorNationality = GetIndexValue(fieldsAsArray, "authorNationality")?.Keywords?.ToArray(),

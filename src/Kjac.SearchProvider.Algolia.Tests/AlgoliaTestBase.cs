@@ -112,7 +112,7 @@ public abstract class AlgoliaTestBase
     {
         await DeleteIndex(IndexAlias);
 
-        await GetRequiredService<IAlgoliaIndexManager>().EnsureAsync(IndexAlias);
+        await GetRequiredService<IAlgoliaIndexManager>().EnsureAsync(IndexAlias, TestContext.CurrentContext.CancellationToken);
 
         // configure the index to support the various test cases (filtering and faceting)
         var validIndexAlias = IndexAlias.ValidIndexAlias();

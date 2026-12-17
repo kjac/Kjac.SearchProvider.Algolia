@@ -47,7 +47,7 @@ public partial class AlgoliaSearcherTests : AlgoliaTestBase
                 [new Variation(Culture: null, Segment: null)],
                 [
                     new IndexField(
-                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                         new IndexValue { Keywords = [id.AsKeyword()], },
                         Culture: null,
                         Segment: null
@@ -109,7 +109,8 @@ public partial class AlgoliaSearcherTests : AlgoliaTestBase
                         Segment: null
                     ),
                 ],
-                null
+                null,
+                TestContext.CurrentContext.CancellationToken
             );
         }
 

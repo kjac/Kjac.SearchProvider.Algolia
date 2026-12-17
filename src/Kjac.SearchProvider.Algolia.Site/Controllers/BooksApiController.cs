@@ -48,7 +48,7 @@ public class BooksApiController : ControllerBase
     public async Task<IActionResult> GetBooks([FromQuery] BooksSearchRequest request)
     {
         // get the default searcher registered for published content
-        ISearcher searcher = _searcherResolver.GetRequiredSearcher(SearchConstants.IndexAliases.PublishedContent);
+        ISearcher searcher = _searcherResolver.GetRequiredSearcher(SearchConstants.Search.IndexAliases.PublishedContent);
 
         // get the filters, facets and sorters
         // - filters and sorters are influenced by the active request, facets are fixed
@@ -58,7 +58,7 @@ public class BooksApiController : ControllerBase
 
         // execute the search request
         SearchResult result = await searcher.SearchAsync(
-            SearchConstants.IndexAliases.PublishedContent,
+            SearchConstants.Search.IndexAliases.PublishedContent,
             request.Query,
             filters,
             facets,
@@ -100,7 +100,7 @@ public class BooksApiController : ControllerBase
     {
         // only include the "book" document type in the results (the document type ID is hardcoded here for simplicity)
         yield return new KeywordFilter(
-            SearchConstants.IndexFieldNames.ContentTypeId,
+            SearchConstants.Search.FieldNames.ContentTypeId,
             ["3acd95a1-b9bd-4392-be67-0281dbbe125f"],
             false
         );
@@ -147,7 +147,7 @@ public class BooksApiController : ControllerBase
         Direction direction = request.SortDirection == "asc" ? Direction.Ascending : Direction.Descending;
         Sorter sorter = request.SortBy switch
         {
-            "title" => new TextSorter(SearchConstants.IndexFieldNames.Name, direction),
+            "title" => new TextSorter(SearchConstants.Search.FieldNames.Name, direction),
             "publishYear" => new IntegerSorter("publishYear", direction),
             _ => new ScoreSorter(direction)
         };

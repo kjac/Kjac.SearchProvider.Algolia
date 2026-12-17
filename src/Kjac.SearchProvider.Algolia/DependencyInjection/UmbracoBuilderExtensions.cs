@@ -21,23 +21,23 @@ public static class UmbracoBuilderExtensions
             {
                 // register Algolia indexes for draft and published content
                 options.RegisterAlgoliaContentIndex<IDraftContentChangeStrategy>(
-                    CoreConstants.IndexAliases.DraftContent,
+                    CoreConstants.Search.IndexAliases.DraftContent,
                     UmbracoObjectTypes.Document
                 );
                 options.RegisterAlgoliaContentIndex<IPublishedContentChangeStrategy>(
-                    CoreConstants.IndexAliases.PublishedContent,
+                    CoreConstants.Search.IndexAliases.PublishedContent,
                     UmbracoObjectTypes.Document
                 );
 
                 // register Algolia index for media
                 options.RegisterAlgoliaContentIndex<IDraftContentChangeStrategy>(
-                    CoreConstants.IndexAliases.DraftMedia,
+                    CoreConstants.Search.IndexAliases.DraftMedia,
                     UmbracoObjectTypes.Media
                 );
 
                 // register Algolia index for members
                 options.RegisterAlgoliaContentIndex<IDraftContentChangeStrategy>(
-                    CoreConstants.IndexAliases.DraftMembers,
+                    CoreConstants.Search.IndexAliases.DraftMembers,
                     UmbracoObjectTypes.Member
                 );
             }

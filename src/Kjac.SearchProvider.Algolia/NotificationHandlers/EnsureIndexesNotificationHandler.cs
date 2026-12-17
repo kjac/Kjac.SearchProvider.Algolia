@@ -41,7 +41,7 @@ internal sealed class EnsureIndexesNotificationHandler
 
             if (shouldEnsureIndex)
             {
-                await _indexManager.EnsureAsync(indexRegistration.IndexAlias);
+                await _indexManager.EnsureAsync(indexRegistration.IndexAlias, cancellationToken);
             }
         }
     }

@@ -46,7 +46,8 @@ internal sealed class AlgoliaIndexer : AlgoliaIndexManagingServiceBase, IAlgolia
         UmbracoObjectTypes objectType,
         IEnumerable<Variation> variations,
         IEnumerable<IndexField> fields,
-        ContentProtection? protection)
+        ContentProtection? protection,
+        CancellationToken cancellationToken)
     {
         if (ShouldNotManipulateIndexes())
         {
@@ -56,7 +57,7 @@ internal sealed class AlgoliaIndexer : AlgoliaIndexManagingServiceBase, IAlgolia
         IEnumerable<IndexField> fieldsAsArray = fields as IndexField[] ?? fields.ToArray();
 
         var pathIds = fieldsAsArray
-                          .FirstOrDefault(field => field.FieldName == CoreConstants.IndexFieldNames.PathIds)?
+                          .FirstOrDefault(field => field.FieldName == CoreConstants.Search.FieldNames.PathIds)?
                           .Value
                           .Keywords?
                           .ToArray()
@@ -101,14 +102,16 @@ internal sealed class AlgoliaIndexer : AlgoliaIndexManagingServiceBase, IAlgolia
                         ),
                         AttributesToRetrieve = [IndexConstants.FieldNames.Id]
                     }
-                )
+                ),
+                cancellationToken: cancellationToken
             );
 
             if (browseResponse?.Hits.Count > 0)
             {
                 await client.DeleteObjectsAsync(
                     validIndexAlias,
-                    browseResponse.Hits.Select(hit => hit.Id).ToArray()
+                    browseResponse.Hits.Select(hit => hit.Id).ToArray(),
+                    cancellationToken: cancellationToken
                 );
             }
         }
@@ -124,7 +127,8 @@ internal sealed class AlgoliaIndexer : AlgoliaIndexManagingServiceBase, IAlgolia
             await client.ChunkedBatchAsync(
                 validIndexAlias,
                 documents,
-                Action.UpdateObject
+                Action.UpdateObject,
+                cancellationToken: cancellationToken
             );
         }
         catch (Exception e)
@@ -135,7 +139,7 @@ internal sealed class AlgoliaIndexer : AlgoliaIndexManagingServiceBase, IAlgolia
         _appCache.ClearByKey(_indicesCacheKey);
     }
 
-    public async Task DeleteAsync(string indexAlias, IEnumerable<Guid> ids)
+    public async Task DeleteAsync(string indexAlias, IEnumerable<Guid> ids, CancellationToken cancellationToken)
     {
         if (ShouldNotManipulateIndexes())
         {
@@ -166,14 +170,16 @@ internal sealed class AlgoliaIndexer : AlgoliaIndexManagingServiceBase, IAlgolia
                         ),
                         AttributesToRetrieve = [IndexConstants.FieldNames.Id]
                     }
-                )
+                ),
+                cancellationToken: cancellationToken
             );
 
             if (browseResponse?.Hits.Count > 0)
             {
                 await client.DeleteObjectsAsync(
                     validIndexAlias,
-                    browseResponse.Hits.Select(hit => hit.Id).ToArray()
+                    browseResponse.Hits.Select(hit => hit.Id).ToArray(),
+                    cancellationToken: cancellationToken
                 );
             }
         }
@@ -185,7 +191,7 @@ internal sealed class AlgoliaIndexer : AlgoliaIndexManagingServiceBase, IAlgolia
         _appCache.ClearByKey(_indicesCacheKey);
     }
 
-    public async Task ResetAsync(string indexAlias)
+    public async Task ResetAsync(string indexAlias, CancellationToken cancellationToken)
     {
         if (ShouldNotManipulateIndexes())
         {
@@ -195,7 +201,7 @@ internal sealed class AlgoliaIndexer : AlgoliaIndexManagingServiceBase, IAlgolia
         SearchClient client = _clientFactory.GetClient();
 
         var validIndexAlias = indexAlias.ValidIndexAlias();
-        var indexExists = await client.IndexExistsAsync(validIndexAlias);
+        var indexExists = await client.IndexExistsAsync(validIndexAlias, cancellationToken);
         if (indexExists is false)
         {
             return;
@@ -203,7 +209,7 @@ internal sealed class AlgoliaIndexer : AlgoliaIndexManagingServiceBase, IAlgolia
 
         try
         {
-            await client.ClearObjectsAsync(validIndexAlias);
+            await client.ClearObjectsAsync(validIndexAlias, cancellationToken: cancellationToken);
         }
         catch (Exception e)
         {
@@ -213,7 +219,7 @@ internal sealed class AlgoliaIndexer : AlgoliaIndexManagingServiceBase, IAlgolia
         _appCache.ClearByKey(_indicesCacheKey);
     }
 
-    public Task<IndexMetadata> GetMetadataAsync(string indexAlias)
+    public Task<IndexMetadata> GetMetadataAsync(string indexAlias, CancellationToken cancellationToken)
     {
         if (_locker.TryEnter(TimeSpan.FromSeconds(10)) is false)
         {
